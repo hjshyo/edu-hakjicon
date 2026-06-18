@@ -43,10 +43,11 @@ export default function SearchInput({
         />
       </svg>
       <input
-        type="search"
+        type="text"
         defaultValue={value}
         onChange={handleChange}
         placeholder={placeholder}
+        autoComplete="off"
         className="w-full pl-9 pr-4 py-2.5 border border-[#DDDDDD] rounded-lg text-sm text-[#333] outline-none focus:border-[#3A82E5] focus:ring-1 focus:ring-[#3A82E5]"
       />
     </div>
