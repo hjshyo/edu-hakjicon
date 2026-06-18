@@ -13,10 +13,10 @@ export default async function BookDetailPage({ params }: Props) {
   const numId = parseInt(id, 10);
   if (isNaN(numId)) notFound();
 
-  const book = getBook(numId);
+  const book = await getBook(numId);
   if (!book) notFound();
 
-  const recommendations = getRecommendations(book);
+  const recommendations = await getRecommendations(book);
 
   return (
     <div className="min-h-screen flex flex-col">

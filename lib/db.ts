@@ -1,23 +1,9 @@
-import Database from "better-sqlite3";
-import path from "node:path";
+import { createClient } from "@libsql/client";
 
-// SQLite 파일 경로 (프로젝트 루트의 db/hakjicon.db)
-const DB_PATH = path.join(process.cwd(), "db", "hakjicon.db");
+if (!process.env.TURSO_URL) throw new Error("TURSO_URL is not set");
+if (!process.env.TURSO_AUTH_TOKEN) throw new Error("TURSO_AUTH_TOKEN is not set");
 
-// Next.js dev 모드의 HMR로 인한 중복 연결을 globalThis 캐싱으로 방지한다.
-const globalForDb = globalThis as unknown as {
-  __hakjiconDb?: Database.Database;
-};
-
-function createConnection(): Database.Database {
-  const db = new Database(DB_PATH);
-  db.pragma("journal_mode = WAL");
-  return db;
-}
-
-export const db: Database.Database =
-  globalForDb.__hakjiconDb ?? createConnection();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.__hakjiconDb = db;
-}
+export const db = createClient({
+  url: process.env.TURSO_URL,
+  authToken: process.env.TURSO_AUTH_TOKEN,
+});
