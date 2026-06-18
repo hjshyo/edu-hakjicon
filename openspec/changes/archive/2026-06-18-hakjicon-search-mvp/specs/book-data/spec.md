@@ -12,7 +12,7 @@
 
 #### Scenario: 시드 실행
 - **WHEN** `npm run seed`를 실행하면
-- **THEN** `db/hakjicon.db`에 36건의 도서 데이터가 삽입된다
+- **THEN** `db/hakjicon.db`에 180건의 도서 데이터가 삽입된다
 
 ### Requirement: 표지 플레이스홀더 SVG
 도서 표지 이미지가 없으므로 시스템은 카드와 상세 페이지에 SVG 플레이스홀더를 표시해야 한다(SHALL). 카테고리별로 색상을 달리해 시각적으로 구분한다.
